@@ -17,6 +17,6 @@ function[] = structures(design_vars, derived_vars, fixed)
     derived_vars.m_to = fixed.m_fixed + derived_vars.m_f + derived_vars.m_wing;
 
     %Recalculate the zero fuel mass
-    derived_vars.m_ZF = fixed.m_fixed + derived_vars.m_wing
+    derived_vars.m_ZF = fixed.m_fixed + derived_vars.m_wing;
 
 end

@@ -4,8 +4,8 @@ function[] = EMWET_write_loads(design_vars, derived_vars)
     
     %Extrapolate cl_y and cm_y to root and tip using a spline
     y = [0, transpose(derived_vars.y_clcm), design_vars.s]
-    cl_y = spline(derived_vars.y_clcm, derived_vars.cl, y)
-    cm_y = spline(derived_vars.y_clcm, derived_vars.cm, y)
+    cl_y = spline(derived_vars.y_clcm, derived_vars.c_l, y)
+    cm_y = spline(derived_vars.y_clcm, derived_vars.c_m, y)
     c_y = [design_vars.c_r, transpose(derived_vars.c_clcm), derived_vars.c_t]
     
     %Calculate the lift per section of span

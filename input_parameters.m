@@ -2,8 +2,8 @@ function[v,d,f] = input_parameters()
     
     %  DESIGN VARIABLES
     % ------------------------------------------------------------------------
-    v.A_u         = [1 1 1 1 1 1];   % Upper CST coefficients A_{u,0..5}
-    v.A_l         = [1 1 1 1 1 1];   % Lower CST coefficients A_{l,0..5}
+    v.A_u         = [0.17423871, 0.05284294, 0.21809650, 0.03605164, 0.23310675, 0.40161414];   % Upper CST coefficients A_{u,0..5}
+    v.A_l         = [-0.16723959, -0.12639636, -0.01939477, -0.37741376, 0.07318980, 0.37160210];   % Lower CST coefficients A_{l,0..5}
     v.c_r         = 10.8969;         % Root chord [m]
     v.lambda_kt   = 0.332799;        % Outboard taper c_t/c_k [-]
     v.s           = 23.785;          % Semispan [m]

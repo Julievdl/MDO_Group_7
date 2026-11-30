@@ -2,12 +2,12 @@ Wing
 # AVL input file
 
 # Mach
-0.2
+0.80198
 
 # iYsym iZsym Zsym
 0 0 0 
 # Sref Cref Bref
-72.5 2.63334 29
+263.14 4.96584 47.57
 # Xref Yref Zref
 0 0 0
 
@@ -24,11 +24,11 @@ YDUPLICATE
 INDEX
 1
 ANGLE
-0
+2
 # ----------------------------------------------------------
 SECTION
 # Xle Yle Zle Chord Ainc
-0 0 0 3.5 0
+0 0 0 10.8969 0
 AFILE
 AFsection1.dat
 CLAF
@@ -36,8 +36,16 @@ CLAF
 # ----------------------------------------------------------
 SECTION
 # Xle Yle Zle Chord Ainc
-0.9 14.5 1 1.5 0
+6.7778 5.58695 7.92 6.7778 -1
 AFILE
 AFsection2.dat
+CLAF
+1
+# ----------------------------------------------------------
+SECTION
+# Xle Yle Zle Chord Ainc
+16.7785 23.785 2.08092 2.2557 -3
+AFILE
+AFsection3.dat
 CLAF
 1

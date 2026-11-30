@@ -6,26 +6,26 @@
      # Strips   =  28
      # Vortices = 224
 
-  Sref =  72.500       Cref =  2.6333       Bref =  29.000    
+  Sref =  263.14       Cref =  4.9658       Bref =  47.570    
   Xref =  0.0000       Yref =  0.0000       Zref =  0.0000    
 
  Standard axis orientation,  X fwd, Z down         
 
  Run case:  -unnamed-                              
 
-  Alpha =   6.41238     pb/2V =   0.00000     p'b/2V =   0.00000
+  Alpha =   1.15413     pb/2V =   0.00000     p'b/2V =   0.00000
   Beta  =   0.00000     qc/2V =   0.00000
-  Mach  =     0.200     rb/2V =   0.00000     r'b/2V =   0.00000
+  Mach  =     0.802     rb/2V =   0.00000     r'b/2V =   0.00000
 
-  CXtot =   0.08501     Cltot =   0.00000     Cl'tot =   0.00000
-  CYtot =   0.00000     Cmtot =  -0.52838
-  CZtot =  -0.99674     Cntot =   0.00000     Cn'tot =   0.00000
+  CXtot =  -0.01890     Cltot =   0.00000     Cl'tot =   0.00000
+  CYtot =   0.00000     Cmtot =  -2.45618
+  CZtot =  -1.03588     Cntot =   0.00000     Cn'tot =   0.00000
 
-  CLtot =   1.00000
-  CDtot =   0.02684
-  CDvis =   0.00000     CDind =   0.02684
-  CLff  =   1.00067     CDff  =   0.02676    | Trefftz
-  CYff  =   0.00000         e =    1.0267    | Plane  
+  CLtot =   1.03529
+  CDtot =   0.03976
+  CDvis =   0.00000     CDind =   0.03976
+  CLff  =   1.02788     CDff  =   0.03954    | Trefftz
+  CYff  =   0.00000         e =    0.9890    | Plane  
 
 
  ---------------------------------------------------------------
@@ -34,20 +34,20 @@
 
                              alpha                beta
                   ----------------    ----------------
- z' force CL |    CLa =   5.197172    CLb =   0.000000
- y  force CY |    CYa =   0.000000    CYb =  -0.017056
- x' mom.  Cl'|    Cla =   0.000000    Clb =  -0.103792
- y  mom.  Cm |    Cma =  -2.205292    Cmb =   0.000000
- z' mom.  Cn'|    Cna =   0.000000    Cnb =  -0.004531
+ z' force CL |    CLa =   5.473727    CLb =   0.000000
+ y  force CY |    CYa =   0.000000    CYb =  -0.841567
+ x' mom.  Cl'|    Cla =   0.000000    Clb =  -0.058069
+ y  mom.  Cm |    Cma = -12.503884    Cmb =   0.000000
+ z' mom.  Cn'|    Cna =   0.000000    Cnb =   0.143559
 
                      roll rate  p'      pitch rate  q'        yaw rate  r'
                   ----------------    ----------------    ----------------
- z' force CL |    CLp =   0.000000    CLq =   9.217668    CLr =   0.000000
- y  force CY |    CYp =  -0.047027    CYq =   0.000000    CYr =   0.048375
- x' mom.  Cl'|    Clp =  -0.577420    Clq =   0.000000    Clr =   0.256817
- y  mom.  Cm |    Cmp =   0.000000    Cmq =  -4.583130    Cmr =   0.000000
- z' mom.  Cn'|    Cnp =  -0.082019    Cnq =   0.000000    Cnr =  -0.011358
+ z' force CL |    CLp =   0.000000    CLq =  25.709442    CLr =   0.000000
+ y  force CY |    CYp =   0.452904    CYq =   0.000000    CYr =   0.312084
+ x' mom.  Cl'|    Clp =  -0.524130    Clq =   0.000001    Clr =   0.191940
+ y  mom.  Cm |    Cmp =   0.000000    Cmq = -61.898071    Cmr =   0.000000
+ z' mom.  Cn'|    Cnp =  -0.245189    Cnq =  -0.000001    Cnr =  -0.057404
 
- Neutral point  Xnp =   1.117393
+ Neutral point  Xnp =  11.343695
 
- Clb Cnr / Clr Cnb  =  -1.013146    (  > 1 if spirally stable )
+ Clb Cnr / Clr Cnb  =   0.120973    (  > 1 if spirally stable )
