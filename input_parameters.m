@@ -42,6 +42,8 @@ function[v,d,f] = input_parameters()
     d.q_cruise    = 1;               % Cruise dynamic pressure [Pa]
     d.Re_cruise   = 1;               % Reynolds number based on MAC [-]
     d.rho_cruise  = 1;               % Air density [kg/m^3]
+    d.q_MO        = 1;               % Maximum operating dynamic pressure [Pa]
+    d.Re_MO       = 1;               % Maximum operating reynolds number based on MAC [-]
     d.mu          = 1;               % Dynamic viscosity [Pa s]
     d.c_T         = 1;               % Weight-based thrust-specific fuel consumption [1/s]
     d.eta         = 1;               % Engine performance correction factor [-]
@@ -93,6 +95,13 @@ function[v,d,f] = input_parameters()
     f.g_0           = 9.80665;       % Standard gravitational acceleration [m/s^2]
     f.gamma_air     = 1.4;           % Air heat-capacity ratio [-]
     f.R_air         = 287.05287;     % Air gas constant [J/(kg K)]
+    f.mu_0          = 1.7894e-5;     % Dynamic viscosity at 288.15 K [kg/(m s)]
+    f.Suth          = 110.4;         % Sutherland's constant [K]
+    f.p_0           = 101325;        % Pressure at h = 0 m [Pa]
+    f.p_11          = 22632.06;      % Pressure at h = 11000 [Pa]
+    f.T_0           = 288.15;        % Temperature at h = 0 m [K]
+    f.T_11          = 216.65;        % Temperature at h = 11000 [K]
+    f.a_0           = 0.0065;        % Troposphere lapse rate [K/m] 
     f.V_tank_0      = 81.1493;       % Initial tank-volume normalization reference [m^3]
     
     %  DRAG CALIBRATION, MDA AND FIXED ANGLES

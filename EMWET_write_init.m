@@ -3,7 +3,7 @@ function [] = EMWET_write_init(design_vars, derived_vars, fixed)
     % DEFINITIONS FOR EMWET INIT FILE
     % writes .init file with the name EMWET_iteration
 
-    Airfoil     = 'e553';
+    Airfoil     = 'airfoil';
     section_num = 3;     % root, kink, tip
     airfoil_num = 3;     % define airfoil at root, kink, tip just in case?
 
