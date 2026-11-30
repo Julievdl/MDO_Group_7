@@ -43,7 +43,7 @@ function [Res] = Q3D_runner(viscous, Q3D_maxIters, design_vars, derived_vars, fi
     if viscous == 0
         %Inviscid analysis -> MMO
         %CL calculation
-        CL_invisc = (derived_vars.m_TO * fixed.g_0) / (0.5 * derived_vars.q_MO * derived_vars.S);
+        CL_invisc = (derived_vars.m_TO * fixed.g_0 * fixed.n_max) / (0.5 * derived_vars.q_MO * derived_vars.S);
 
         % Flight Condition
         AC.Aero.V     = derived_vars.V_MO_ref;            % flight speed (m/s)
