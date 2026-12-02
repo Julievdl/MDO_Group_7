@@ -20,7 +20,7 @@ function[v,d,f] = input_parameters()
     d.c_y         = NaN;             % Local chord c(y) [m]
     d.c_e         = NaN;             % Chord at tank endpoint [m]
     d.k_thick     = 0.7434;          % Initial thickness-scaling factor [-]
-    d.S           = 283.3;           % Full planform area [m^2]
+    d.S           = 300.3;           % Full planform area [m^2]
     d.MAC         = 6.9216;          % Model mean aerodynamic chord [m]
     d.y_e         = 20.21725;        % Tank endpoint 0.85s [m]
     d.I_tank      = 0.04258139;      % Normalized tank-section integral [-]
@@ -34,6 +34,7 @@ function[v,d,f] = input_parameters()
     d.C_L_nmax    = 1;               % Lift coefficient, sizing condition [-]
     d.C_D_des     = 1;               % Total-aircraft drag coefficient [-]
     d.C_D_wing    = 1;               % Wing drag coefficient [-]
+    d.D_AW        = 1;               % Aircraft-less-wing drag force, current [N]
     d.c_l         = 1;               % Local section lift coefficient [-]
     d.c_m         = 1;               % Local section pitching-moment coefficient [-]
     d.y_clcm      = 1;               % Y-location of VLM strips [m]
@@ -108,7 +109,6 @@ function[v,d,f] = input_parameters()
     
     %  DRAG CALIBRATION, MDA AND FIXED ANGLES
     % ------------------------------------------------------------------------
-    f.D_AW          = 1;             % Aircraft-less-wing drag force, current [N]
     f.D_AW_ref      = 1;             % Aircraft-less-wing drag force, calibrated [N]
     f.C_D_AW        = 1;             % Aircraft-less-wing drag coefficient [-]
     f.E_LD          = 1;             % Total aircraft L/D [-]
@@ -116,6 +116,7 @@ function[v,d,f] = input_parameters()
     f.phi           = 1;             % Mission fuel fraction m_f/m_TO [-]
     f.eps_MDA       = 1e-6;          % Inner-loop residual tolerance [-]
     f.K_max         = 100;           % Inner-loop iteration limit [-]
+    f.Q3D_K_max     = 150;           % Q3D iteration limit [-]
     f.theta_r       = 1;             % Root incidence [deg]
     f.theta_k       = 1;             % Kink twist [deg]
     f.theta_t       = 1;             % Tip twist [deg]

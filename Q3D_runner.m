@@ -1,7 +1,10 @@
-function [Res] = Q3D_runner(viscous, Q3D_maxIters, design_vars, derived_vars, fixed)
+function [Res] = Q3D_runner(viscous, design_vars, derived_vars, fixed)
     % Setup the Q3D inputs according to the needs (viscous or inviscid)
     % Then run the program and return the results
 
+    %Unpack used variables from structs
+
+    
     % Wing planform geometry 
     %                x    y     z   chord(m)    twist angle (deg) 
     AC.Wing.Geom = [0, ...
@@ -36,15 +39,15 @@ function [Res] = Q3D_runner(viscous, Q3D_maxIters, design_vars, derived_vars, fi
     
     % Viscous vs inviscid
     AC.Visc  = viscous;              % 0 for inviscid and 1 for viscous analysis
-    AC.Aero.MaxIterIndex = Q3D_maxIters;    %Maximum number of Iteration for the
+    AC.Aero.MaxIterIndex = fixed.Q3D_K_max;    %Maximum number of Iteration for the
                                     %convergence of viscous calculation
     
 
     if viscous == 0
         %Inviscid analysis -> MMO
         %CL calculation
-        CL_invisc = (derived_vars.m_TO * fixed.g_0 * fixed.n_max) / (0.5 * derived_vars.q_MO * derived_vars.S);
-
+        CL_invisc = (derived_vars.m_TO * fixed.g_0 * fixed.n_max) / (derived_vars.q_MO * derived_vars.S);
+        
         % Flight Condition
         AC.Aero.V     = derived_vars.V_MO_ref;            % flight speed (m/s)
         AC.Aero.rho   = derived_vars.rho_cruise;         % air density  (kg/m3)
@@ -57,7 +60,7 @@ function [Res] = Q3D_runner(viscous, Q3D_maxIters, design_vars, derived_vars, fi
         %Viscous analysis -> cruise
 
         %CL calculation
-        CL_visc = (derived_vars.m_des * fixed.g_0) / (0.5 * derived_vars.q_cruise * derived_vars.S);
+        CL_visc = (derived_vars.m_des * fixed.g_0) / (derived_vars.q_cruise * derived_vars.S);
 
         % Flight Condition
         AC.Aero.V     = derived_vars.V_cruise;            % flight speed (m/s)
@@ -73,4 +76,5 @@ function [Res] = Q3D_runner(viscous, Q3D_maxIters, design_vars, derived_vars, fi
     end
     
     Res = Q3D_solver(AC);
+    disp("Q3D done")
 end

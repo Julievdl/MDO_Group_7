@@ -7,12 +7,18 @@ b.C_D_wing
 
 [b.rho_cruise, b.a_sound, b.V_MO_ref, b.q_MO, b.Re_MO, b.mu] = ISA_calculator(f.M_MO_ref, v.h_cruise, b, f);
 
-disp("loads")
-maxit = 150;
-loads(maxit, v, b, f)
-disp("structures")
-structures(v, b, f)
+b = coupled_disciplines(v, b, f);
 
+% disp("loads")
+% [b.C_L_nmax, b.y_clcm, b.c_l, b.c_m, b.c_clcm] = loads(v, b, f);
+% disp("structures")
+% [b.m_wing, b.m_TO, b.m_ZF] = structures(v, b, f);
+% disp("Aerodynamics")
+% [b.C_L_des, b.C_D_wing, b.D_AW, b.C_D_des, b.m_des] = aerodynamics(v, b, f);
+% disp("Performance")
+% [b.eta, b.c_T, b.m_f] = performance(v, b, f);
+% %Calculate CO2 mass from fuel mass
+% b.m_CO2 = 3.16 * b.m_f;
 
 % y = [0.5179; 1.5536; 2.5893; 3.6250; 4.6607; 5.6964; 6.7321; 7.7679; 8.8036; 9.8393; 10.8750; 11.9107; 12.9464; 13.9821];
 % 

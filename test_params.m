@@ -34,8 +34,9 @@ function[v,d,f] = test_params()
     % ------------------------------------------------------------------------
     d.C_L_des     = 0.517646;               % Lift coefficient, cruise design [-]
     d.C_L_nmax    = 0.531737;               % Lift coefficient, sizing condition [-]
-    d.C_D_des     = 0.0323529;               % Total-aircraft drag coefficient [-]
-    d.C_D_wing    = 0.0175;               % Wing drag coefficient [-]
+    d.C_D_des     = 0.0323529;              % Total-aircraft drag coefficient [-]
+    d.C_D_wing    = 0.0175;                 % Wing drag coefficient [-]
+    d.D_AW        = 37277.6;                % Aircraft-less-wing drag force, current [N]
     d.c_l         = [0.4914; 0.5037; 0.5136; 0.5218; 0.5287; 0.5343; 0.5388; 0.5419; 0.5432; 0.5420; 0.5365; 0.5232; 0.4924; 0.4103];               % Local section lift coefficient [-]
     d.c_m         = [-0.1191; -0.1200; -0.1205; -0.1208; -0.1210; -0.1211; -0.1212; -0.1212; -0.1211; -0.1209; -0.1205; -0.1197; -0.1174; -0.1085];               % Local section pitching-moment coefficient [-]
     d.y_clcm      = [0.8495; 2.5484; 4.2473; 5.9463; 7.6452; 9.3441; 11.0430; 12.7420; 14.4409; 16.1398; 17.8388; 19.5377; 21.2366; 22.9355];               % Y-location of VLM strips [m]
@@ -110,7 +111,6 @@ function[v,d,f] = test_params()
     
     %  DRAG CALIBRATION, MDA AND FIXED ANGLES
     % ------------------------------------------------------------------------
-    f.D_AW          = 37277.6;             % Aircraft-less-wing drag force, current [N]
     f.D_AW_ref      = 37277.6;             % Aircraft-less-wing drag force, calibrated [N]
     f.C_D_AW        = 0.0148529;             % Aircraft-less-wing drag coefficient [-]
     f.E_LD          = 16;             % Total aircraft L/D [-]
@@ -118,6 +118,7 @@ function[v,d,f] = test_params()
     f.phi           = 0.306848;             % Mission fuel fraction m_f/m_TO [-]
     f.eps_MDA       = 1e-6;          % Inner-loop residual tolerance [-]
     f.K_max         = 100;           % Inner-loop iteration limit [-]
+    f.Q3D_K_max     = 150;           % Q3D iteration limit [-]
     f.theta_r       = 2;             % Root incidence [deg]
     f.theta_k       = -1;             % Kink twist [deg]
     f.theta_t       = -3;             % Tip twist [deg]
