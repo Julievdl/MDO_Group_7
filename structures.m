@@ -1,5 +1,8 @@
 function[m_wing, m_to, m_ZF] = structures(design_vars, derived_vars, fixed)
     
+    %Write airfoil.dat from CST coefficients
+    write_airfoil(design_vars)
+
     %Set up required EMWET files
     EMWET_write_init(design_vars, derived_vars, fixed)
     EMWET_write_loads(design_vars, derived_vars)
