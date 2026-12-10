@@ -1,4 +1,7 @@
 function[v,d,f] = input_parameters()
+    % Contains three structs, one for the design variables (v), 
+    % one for the derived variables (d) and
+    % one for the fixed variables (f)
     
     %  DESIGN VARIABLES
     % ------------------------------------------------------------------------

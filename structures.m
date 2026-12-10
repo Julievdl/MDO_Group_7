@@ -1,10 +1,10 @@
-function[m_wing, m_to, m_ZF] = structures(design_vars, derived_vars, fixed)
+function[m_wing, m_to, m_ZF] = structures(design_vars, derived_vars, fixed_vars)
     
     %Write airfoil.dat from CST coefficients
     write_airfoil(design_vars)
 
     %Set up required EMWET files
-    EMWET_write_init(design_vars, derived_vars, fixed)
+    EMWET_write_init(design_vars, derived_vars, fixed_vars)
     EMWET_write_loads(design_vars, derived_vars)
 
     %Run EMWET using the generated files
@@ -17,9 +17,9 @@ function[m_wing, m_to, m_ZF] = structures(design_vars, derived_vars, fixed)
     fclose(fid);
     
     %Recalculate the maximum takeoff mass
-    m_to = fixed.m_fixed + derived_vars.m_f + m_wing;
+    m_to = fixed_vars.m_fixed + derived_vars.m_f + m_wing;
 
     %Recalculate the zero fuel mass
-    m_ZF = fixed.m_fixed + m_wing;
+    m_ZF = fixed_vars.m_fixed + m_wing;
 
 end
