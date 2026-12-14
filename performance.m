@@ -13,7 +13,7 @@ function [eta, cT, m_f] = performance(design_vars, derived_vars, fixed_vars)
 
 
     %Performance equations
-    eta = exp(((V-V_ref)^2 / (2*70^2))+ ((h-h_ref)^2 / (2*2500^2)));
+    eta = exp(-1 * (((V-V_ref)^2 / (2*70^2))+ ((h-h_ref)^2 / (2*2500^2))));
     
     cT = cT_ref / eta;
 
