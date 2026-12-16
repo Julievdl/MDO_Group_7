@@ -40,9 +40,10 @@ try
 
     %% Same SQP problem as the original run
     phase = 'SQP';
+    [trialObjective,trialConstraints]=sqp_trial_callbacks(objective,nonlcon,z0);
     timer_full = tic;
     [z_opt,fval,exitflag,output,lambda,grad,hessian] = ...
-        fmincon(objective,z0,[],[],[],[],lb,ub,nonlcon,options);
+        fmincon(trialObjective,z0,[],[],[],[],lb,ub,trialConstraints,options);
     elapsed_time = toc(timer_full);
     H = get_history();
     stats = get_stats();
