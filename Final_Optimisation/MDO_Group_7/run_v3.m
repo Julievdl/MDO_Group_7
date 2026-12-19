@@ -16,7 +16,7 @@ fprintf('%s results in %s\n',tag,outdir)
 options = create_full_optimisation_options(n_vars);
 
 assert(options.SpecifyObjectiveGradient && options.SpecifyConstraintGradient)
-assert(~options.UseParallel)
+assert(options.UseParallel == "off")
 [outputFcn,get_history] = create_optimisation_logger(B.CO2_initial,history_file);
 options.OutputFcn = outputFcn;
 CO2_initial = B.CO2_initial;
